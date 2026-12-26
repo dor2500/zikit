@@ -1,0 +1,201 @@
+{
+ "caption-buttons-customizer": {
+  "version": "1.1",
+  "include": [
+   "dwm.exe",
+   "explorer.exe"
+  ],
+  "exclude": [],
+  "arch": [
+   "x86-64"
+  ],
+  "opts": [
+   "-lgdi32",
+   "-lole32",
+   "-lcomctl32"
+  ],
+  "hash": "4f60ea67",
+  "settings": {
+   "buttons.moveButtons": 1,
+   "buttons.leftMargin": 0,
+   "buttons.buttonTighten": 0,
+   "buttons.order": "closeMinMax",
+   "buttons.showDialogClose": 1,
+   "buttonStyle.style": "windows",
+   "buttonStyle.minimizeColor": "#FEBC2E",
+   "buttonStyle.maximizeColor": "#28C840",
+   "buttonStyle.closeColor": "#FF5F57",
+   "buttonStyle.iconFolder": "",
+   "buttonStyle.minimizeIcon": "",
+   "buttonStyle.maximizeIcon": "",
+   "buttonStyle.restoreIcon": "",
+   "buttonStyle.closeIcon": "",
+   "buttonStyle.restartDwmOnUnload": 0,
+   "titleText.titleAlign": "left",
+   "titleText.dialogAlign": "left",
+   "titleText.centerOnText": 1,
+   "titleText.centerNudge": 0,
+   "titleText.iconPosition": "beforeTitle",
+   "titleText.titleGap": 8,
+   "titleText.iconTitleGap": 5,
+   "titleText.rightEdgeGap": 8,
+   "titleText.hideMode": "off",
+   "titleText.iconClickable": 1,
+   "exclusions.excludedApps": "notepad.exe, taskmgr.exe, WindowsTerminal.exe",
+   "exclusions.excludedClasses": "CabinetWClass",
+   "explorerTabs.enabled": 1,
+   "explorerTabs.buttonsExtraMargin": 5,
+   "explorerTabs.extraPx": 0,
+   "debugLog": 0
+  }
+ },
+ "disable-rounded-corners": {
+  "version": "1.0.1",
+  "include": [
+   "dwm.exe"
+  ],
+  "exclude": [],
+  "arch": [
+   "x86-64"
+  ],
+  "opts": [],
+  "hash": "2d58c199",
+  "settings": {}
+ },
+ "icon-resource-redirect": {
+  "version": "1.3",
+  "include": [
+   "*"
+  ],
+  "exclude": [],
+  "arch": [],
+  "opts": [
+   "-lcomctl32",
+   "-lgdi32",
+   "-lole32",
+   "-loleaut32"
+  ],
+  "hash": "688fd3fa",
+  "settings": {
+   "iconTheme": "",
+   "disableThumbnails": 0,
+   "allResourceRedirect": 0,
+   "themePaths[0]": "",
+   "redirectionResourcePaths[0].original": "",
+   "redirectionResourcePaths[0].redirect": "",
+   "themeFolder": ""
+  }
+ },
+ "start-button-replacer": {
+  "version": "1.0.1",
+  "include": [
+   "explorer.exe"
+  ],
+  "exclude": [],
+  "arch": [
+   "x86-64"
+  ],
+  "opts": [
+   "-lole32",
+   "-loleaut32",
+   "-lruntimeobject",
+   "-lcomctl32",
+   "-lwininet",
+   "-lshcore",
+   "-lshlwapi"
+  ],
+  "hash": "c4c33c6d",
+  "settings": {
+   "images.imageSource": "https://raw.githubusercontent.com/EnderDragonEP/asset/be76faf00be2a45cb166a4971e67eb32afd4b1fb/windhawk-mods/start-button-replacer/gecko/normal-hover.gif",
+   "images.hoverImageSource": "",
+   "images.pressedImageSource": "https://raw.githubusercontent.com/EnderDragonEP/asset/be76faf00be2a45cb166a4971e67eb32afd4b1fb/windhawk-mods/start-button-replacer/gecko/pressed.png",
+   "images.activatedImageSource": "https://raw.githubusercontent.com/EnderDragonEP/asset/be76faf00be2a45cb166a4971e67eb32afd4b1fb/windhawk-mods/start-button-replacer/gecko/activated.png",
+   "images.iconSize": 34,
+   "darkModeImages.imageSource": "",
+   "darkModeImages.hoverImageSource": "",
+   "darkModeImages.pressedImageSource": "",
+   "darkModeImages.activatedImageSource": "",
+   "imageAnimation.gifPlayback": "hover",
+   "imageAnimation.respectGifLoopCount": 0,
+   "imageAnimation.hoverFadeDuration": 120,
+   "imageAnimation.pressedFadeDuration": 80,
+   "hoverEffects.hoverScale": 115,
+   "hoverEffects.hoverRotation": 4,
+   "hoverEffects.hoverOpacity": 100,
+   "hoverEffects.hoverDuration": 120,
+   "pressedEffects.pressedScale": 95,
+   "pressedEffects.pressedRotation": -4,
+   "pressedEffects.pressedOpacity": 100,
+   "pressedEffects.pressedDuration": 80,
+   "animationBehavior.releaseDuration": 140,
+   "animationBehavior.respectSystemAnimations": 1,
+   "showImageLoadFailureWarnings": 1
+  }
+ },
+ "win10-1507-start-menu-recreation": {
+  "version": "2.0.0",
+  "include": [
+   "explorer.exe",
+   "windhawk.exe"
+  ],
+  "exclude": [],
+  "arch": [],
+  "opts": [
+   "-lole32",
+   "-luser32",
+   "-lgdi32",
+   "-ldwmapi",
+   "-lshell32",
+   "-loleaut32",
+   "-luuid",
+   "-lshcore",
+   "-lcomctl32",
+   "-lshlwapi",
+   "-ladvapi32",
+   "-lgdiplus",
+   "-lpowrprof",
+   "-lsecur32",
+   "-lmsimg32",
+   "-lwinhttp"
+  ],
+  "hash": "cbf8d9d6",
+  "settings": {
+   "menuSkin": "win10",
+   "liveTileAnimation": 0,
+   "skin81_liveTileAnimation": 0,
+   "menuAnimation": 1,
+   "metroVectorIcons": 1,
+   "skin81_metroVectorIcons": 1,
+   "privacyMode": 0,
+   "skin81_privacyMode": 0,
+   "alternateShortcut": 0,
+   "skin81_alternateShortcut": 0,
+   "skin81_weatherOnline": 0,
+   "skin81_weatherIpLocation": 0,
+   "skin81_weatherLocationName": "",
+   "skin81_weatherLatitude": "",
+   "skin81_weatherLongitude": "",
+   "photoSlideshow": 0,
+   "accentMode": "auto",
+   "skin81_accentMode": "auto",
+   "skin81_backgroundColorMode": "classic",
+   "skin81_backgroundColorCustom": "4617B4",
+   "appTileColors": 0,
+   "skin81_tileColorMode": "metro",
+   "registeredTileColors": 0,
+   "liveTileIntervalMs": 4000,
+   "skin81_liveTileIntervalMs": 4000,
+   "menuWidthOverride": 0,
+   "skin81_menuWidthOverride": 0,
+   "profilePicturePath": "",
+   "skin81_profilePicturePath": "",
+   "tileFinish": "native",
+   "skin81_tileGradients": 1,
+   "tileCaptionFont": "",
+   "tileLayout": "",
+   "skin81_tileLayout": "",
+   "diagnosticDisableKeyboardHook": 0,
+   "skin81_diagnosticDisableKeyboardHook": 0
+  }
+ }
+}

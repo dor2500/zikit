@@ -1,0 +1,69 @@
+<Window x:Class="Zikit.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="זיקית · Zikit" Width="1180" Height="800" MinWidth="820" MinHeight="600" WindowStartupLocation="CenterScreen"
+        FlowDirection="RightToLeft" Background="#F3F4F6" Foreground="#1B1D22" FontFamily="Segoe UI Variable Text, Segoe UI" FontSize="14" UseLayoutRounding="True" TextOptions.TextFormattingMode="Display">
+  <Window.Resources>
+    <SolidColorBrush x:Key="Ink" Color="#1B1D22"/><SolidColorBrush x:Key="Soft" Color="#5D6370"/><SolidColorBrush x:Key="Line" Color="#DDE0E6"/><SolidColorBrush x:Key="Act" Color="#0B5CD5"/>
+    <Style x:Key="Focus"><Setter Property="Control.Template"><Setter.Value><ControlTemplate><Rectangle Margin="-3" RadiusX="9" RadiusY="9" Stroke="#0B5CD5" StrokeThickness="2"/></ControlTemplate></Setter.Value></Setter></Style>
+    <Style x:Key="Tab" TargetType="RadioButton">
+      <Setter Property="Foreground" Value="{StaticResource Soft}"/><Setter Property="Cursor" Value="Hand"/><Setter Property="Margin" Value="0,0,4,0"/><Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="RadioButton">
+        <Border x:Name="b" CornerRadius="7" Padding="14,7" Background="Transparent"><ContentPresenter/></Border>
+        <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="#E6E8ED"/></Trigger>
+          <Trigger Property="IsChecked" Value="True"><Setter TargetName="b" Property="Background" Value="#1B1D22"/><Setter Property="Foreground" Value="White"/></Trigger></ControlTemplate.Triggers>
+      </ControlTemplate></Setter.Value></Setter>
+    </Style>
+    <Style x:Key="Btn" TargetType="Button">
+      <Setter Property="Cursor" Value="Hand"/><Setter Property="Foreground" Value="{StaticResource Ink}"/><Setter Property="Background" Value="White"/><Setter Property="BorderBrush" Value="#C9CDD6"/><Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+        <Border x:Name="b" CornerRadius="8" Padding="18,9" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+        <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Opacity" Value=".88"/></Trigger><Trigger Property="IsPressed" Value="True"><Setter TargetName="b" Property="Opacity" Value=".72"/></Trigger><Trigger Property="IsEnabled" Value="False"><Setter TargetName="b" Property="Opacity" Value=".45"/></Trigger></ControlTemplate.Triggers>
+      </ControlTemplate></Setter.Value></Setter>
+    </Style>
+    <Style x:Key="Main" TargetType="Button" BasedOn="{StaticResource Btn}"><Setter Property="Background" Value="{StaticResource Act}"/><Setter Property="BorderBrush" Value="{StaticResource Act}"/><Setter Property="Foreground" Value="White"/><Setter Property="FontWeight" Value="SemiBold"/></Style>
+    <Style TargetType="ListBox"><Setter Property="Background" Value="Transparent"/><Setter Property="BorderThickness" Value="0"/><Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled"/><Setter Property="ScrollViewer.PanningMode" Value="VerticalOnly"/><Setter Property="ScrollViewer.CanContentScroll" Value="False"/></Style>
+    <Style TargetType="ListBoxItem">
+      <Setter Property="Cursor" Value="Hand"/><Setter Property="Margin" Value="0,0,16,18"/><Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/><Setter Property="AutomationProperties.Name" Value="{Binding Name}"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ListBoxItem">
+        <StackPanel Width="256" Background="Transparent">
+          <Border x:Name="f" CornerRadius="10" BorderThickness="3" BorderBrush="Transparent" Padding="2">
+            <Border FlowDirection="LeftToRight" Height="141" CornerRadius="7" BorderThickness="1" BorderBrush="#22000000"><Border.Background><ImageBrush ImageSource="{Binding Thumb}" Stretch="UniformToFill"/></Border.Background>
+              <Border x:Name="now" Visibility="{Binding NowVisible}" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="8" Padding="9,3" CornerRadius="6" Background="#E6107C41"><TextBlock Text="{Binding NowText}" Foreground="White" FontSize="12" FontWeight="SemiBold"/></Border></Border>
+          </Border>
+          <DockPanel Margin="6,6,6,0"><TextBlock DockPanel.Dock="Right" Text="{Binding Year}" Foreground="{StaticResource Soft}" FontSize="13"/><TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/></DockPanel>
+        </StackPanel>
+        <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="f" Property="BorderBrush" Value="#B9C0CC"/></Trigger><Trigger Property="IsSelected" Value="True"><Setter TargetName="f" Property="BorderBrush" Value="{StaticResource Act}"/></Trigger></ControlTemplate.Triggers>
+      </ControlTemplate></Setter.Value></Setter>
+    </Style>
+  </Window.Resources>
+  <Grid>
+    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+    <DockPanel Margin="28,22,28,16">
+      <Grid DockPanel.Dock="Right" Width="190" Height="36"><TextBox x:Name="Find" Padding="8,0" VerticalContentAlignment="Center" BorderBrush="#C9CDD6" AutomationProperties.Name="חיפוש ערכה" TextChanged="Filter"/>
+        <TextBlock Text="חיפוש" Foreground="{StaticResource Soft}" Margin="13,0" VerticalAlignment="Center" IsHitTestVisible="False"><TextBlock.Style><Style TargetType="TextBlock"><Setter Property="Visibility" Value="Collapsed"/><Style.Triggers><DataTrigger Binding="{Binding Text, ElementName=Find}" Value=""><Setter Property="Visibility" Value="Visible"/></DataTrigger></Style.Triggers></Style></TextBlock.Style></TextBlock></Grid>
+      <TextBlock x:Name="Head" Text="איך המחשב ייראה?" FontSize="24" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,28,0"/>
+      <WrapPanel x:Name="Tabs" VerticalAlignment="Center">
+        <RadioButton Style="{StaticResource Tab}" Tag="" IsChecked="True" Checked="Filter">הכול</RadioButton><RadioButton Style="{StaticResource Tab}" Tag="windows" Checked="Filter">Windows</RadioButton>
+        <RadioButton Style="{StaticResource Tab}" Tag="mac" Checked="Filter">Mac</RadioButton><RadioButton Style="{StaticResource Tab}" Tag="linux" Checked="Filter">Linux</RadioButton>
+        <RadioButton Style="{StaticResource Tab}" Tag="retro" Checked="Filter">של פעם</RadioButton><RadioButton Style="{StaticResource Tab}" Tag="colors" Checked="Filter">צבעים</RadioButton><RadioButton Style="{StaticResource Tab}" Tag="mood" Checked="Filter">אווירה</RadioButton>
+      </WrapPanel>
+    </DockPanel>
+    <ListBox x:Name="Cards" Grid.Row="1" Padding="28,0,12,0" SelectionChanged="Pick" MouseDoubleClick="CardsDouble"><ListBox.ItemsPanel><ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate></ListBox.ItemsPanel></ListBox>
+    <TextBlock x:Name="Empty" Grid.Row="1" Text="אין ערכה בשם הזה." Foreground="{StaticResource Soft}" HorizontalAlignment="Center" Margin="0,60,0,0" Visibility="Collapsed"/>
+    <Border Grid.Row="2" Background="White" BorderBrush="{StaticResource Line}" BorderThickness="0,1,0,0" Padding="28,16">
+      <DockPanel>
+        <Button x:Name="Go" DockPanel.Dock="Right" Style="{StaticResource Main}" Click="GoClick" MinWidth="150" Content="החלת הערכה"/>
+        <Button x:Name="Back" DockPanel.Dock="Right" Style="{StaticResource Btn}" Click="BackClick" Margin="0,0,10,0" Content="חזרה לעיצוב המקורי"/>
+        <StackPanel VerticalAlignment="Center" Margin="0,0,24,0"><TextBlock x:Name="PickName" FontWeight="SemiBold" FontSize="16"/><TextBlock x:Name="PickDesc" Foreground="{StaticResource Soft}" TextTrimming="CharacterEllipsis" Margin="0,2,0,0"/></StackPanel>
+      </DockPanel>
+    </Border>
+    <Grid x:Name="Busy" Grid.RowSpan="3" Background="#F2F3F4F6" Visibility="Collapsed">
+      <StackPanel Width="560" VerticalAlignment="Center">
+        <Border FlowDirection="LeftToRight" Height="315" CornerRadius="12" BorderBrush="#22000000" BorderThickness="1"><Border.Background><ImageBrush x:Name="BusyPic" Stretch="UniformToFill"/></Border.Background></Border>
+        <TextBlock x:Name="BusyTitle" FontSize="22" FontWeight="SemiBold" Margin="0,20,0,4" TextWrapping="Wrap"/><TextBlock x:Name="BusyStep" Foreground="{StaticResource Soft}" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+        <ProgressBar x:Name="BusyBar" Height="6" Margin="0,16,0,0" BorderThickness="0" Background="#DDE0E6" Foreground="{StaticResource Act}" Maximum="8"/>
+        <StackPanel x:Name="BusyButtons" Orientation="Horizontal" Margin="0,20,0,0" Visibility="Collapsed"><Button x:Name="B1" Style="{StaticResource Main}" Click="B1Click" Margin="0,0,10,0"/><Button x:Name="B2" Style="{StaticResource Btn}" Click="B2Click"/></StackPanel>
+      </StackPanel>
+    </Grid>
+  </Grid>
+</Window>

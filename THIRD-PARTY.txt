@@ -1,0 +1,13 @@
+Zikit itself is GPL-3.0. It stands on these projects:
+
+Windhawk (setup, downloaded by build.ps1)       GPL-3.0      github.com/ramensoftware/windhawk
+Windhawk mods (sources in engine\mods)          each file names its author and licence; those without one are MIT, as the collection says: github.com/ramensoftware/windhawk-mods
+Open-Shell (setup, downloaded by build.ps1)     MIT          github.com/Open-Shell/Open-Shell-Menu
+RetroBar (portable, downloaded by build.ps1)    Apache-2.0   github.com/dremin/RetroBar ; engine\assets\retrobar\Zikit Longhorn.xaml is a changed copy of one of its themes
+Papirus icon theme                              GPL-3.0      github.com/PapirusDevelopmentTeam/papirus-icon-theme
+WhiteSur icon theme                             GPL-3.0      github.com/vinceliuice/WhiteSur-icon-theme
+Simple Icons (logos)                            CC0          simpleicons.org ; the marks stay trademarks of their owners
+
+Colour values of Dracula, Nord, Catppuccin, Gruvbox, Solarized, Tokyo Night, Rose Pine, Everforest, Monokai, One Dark, Kanagawa, Ayu and Night Owl are the published palettes of those projects.
+Wallpapers, window buttons and the round marks are drawn by the scripts in build\ and belong to this project.
+Names of operating systems only say what a look was inspired by. This project is not connected to Microsoft, Apple, Google, Canonical or any other company named here, and holds none of their files.

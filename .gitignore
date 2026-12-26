@@ -1,0 +1,6 @@
+bin/
+obj/
+dist/
+build/tmp/
+__pycache__/
+engine/bin/
